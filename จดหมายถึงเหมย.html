@@ -1,0 +1,335 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>จดหมายถึงเหมย</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500&display=swap">
+<style>
+/* Layout: one centered column of "moments" on a twilight sky — envelope, counter, reasons, question */
+:root {
+  --sky-top: #2a1838;
+  --sky-bottom: #5b2a4a;
+  --paper: #fff6f2;
+  --ink: #4a2338;
+  --rose: #ff7a9c;
+  --peach: #ffc2a8;
+  --mist: #e9d5e3;
+  --display: "Mali", "IBM Plex Sans Thai", cursive;
+  --body: "IBM Plex Sans Thai", "Sarabun", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--sky-top); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%) fixed;
+  color: var(--mist);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+#hearts { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+main {
+  position: relative; z-index: 1;
+  max-width: 640px; margin: 0 auto;
+  padding-block: 56px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 72px;
+}
+h1, h2 { font-family: var(--display); font-weight: 700; text-wrap: balance; margin: 0; color: #fff; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.3; text-align: center; }
+h2 { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.35; }
+.eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--peach); margin: 0 0 8px; }
+.intro { text-align: center; }
+.intro p { margin: 12px 0 0; color: var(--mist); }
+
+/* Envelope */
+.envelope-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.envelope {
+  position: relative; width: min(100%, 340px); aspect-ratio: 3 / 2; max-width: 100%;
+  background: var(--peach); border-radius: 6px; cursor: pointer; border: 0; padding: 0;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  transition: transform .3s ease;
+}
+.envelope:hover { transform: translateY(-4px) rotate(-1deg); }
+.envelope:focus-visible { outline: 3px solid var(--rose); outline-offset: 6px; }
+.envelope .flap {
+  position: absolute; inset: 0 0 auto 0; height: 60%;
+  background: #f4a98e; clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top; transition: transform .6s ease;
+}
+.envelope .seal {
+  position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--rose); display: grid; place-items: center;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.15);
+}
+.envelope.open .flap { transform: rotateX(180deg); }
+.envelope.open .seal { opacity: 0; transition: opacity .3s; }
+.hint { font-size: .9rem; color: var(--peach); }
+
+.letter {
+  background: var(--paper); color: var(--ink);
+  border-radius: 4px; padding: 36px 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  font-family: var(--display); font-size: 1.1rem; line-height: 2;
+  transform-origin: top center;
+  animation: unfold .7s ease both;
+  background-image: repeating-linear-gradient(transparent 0 calc(2.2rem - 1px), #f3d9d9 calc(2.2rem - 1px) 2.2rem);
+}
+.letter p { margin: 0 0 1rem; }
+.letter .sign { text-align: right; margin-top: 1.5rem; }
+@keyframes unfold { from { transform: scaleY(.2); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+
+/* Counter */
+.counter { text-align: center; }
+.counter .big {
+  font-family: var(--display); font-weight: 700; color: #fff;
+  font-size: clamp(3.5rem, 16vw, 6rem); line-height: 1.1;
+  font-variant-numeric: tabular-nums; margin: 8px 0;
+}
+.counter .units { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.counter .units b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--peach); }
+.counter .units span { font-size: .85rem; }
+.note { font-size: .8rem; color: #c7a9bd; margin-top: 12px; }
+
+/* Reasons carousel */
+.reasons-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.nav { display: flex; gap: 8px; }
+.nav button {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--peach); background: transparent; color: var(--peach);
+  font-size: 1.2rem; cursor: pointer;
+}
+.nav button:hover { background: var(--peach); color: var(--ink); }
+.nav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.track {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; min-width: 0; padding-bottom: 4px;
+}
+.track::-webkit-scrollbar { display: none; }
+.reason {
+  flex: 0 0 85%; scroll-snap-align: center; min-width: 0;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,194,168,.25);
+  border-radius: 16px; padding: 28px 24px;
+}
+.reason .num { font-family: var(--display); color: var(--rose); font-size: 1rem; }
+.reason p { margin: 8px 0 0; font-size: 1.15rem; color: #fff; font-family: var(--display); line-height: 1.7; }
+
+/* Question */
+.question { text-align: center; }
+.question p { margin: 12px 0 28px; }
+.answers { position: relative; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; min-height: 64px; }
+.btn {
+  font-family: var(--display); font-size: 1.1rem; font-weight: 600;
+  border: 0; border-radius: 999px; padding: 14px 32px; cursor: pointer;
+  transition: transform .2s ease;
+}
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.yes { background: var(--rose); color: #fff; }
+.yes:hover { transform: scale(1.06); }
+.no { background: rgba(255,255,255,.12); color: var(--mist); }
+.no.flee { position: fixed; z-index: 5; transition: left .25s ease, top .25s ease; }
+.result {
+  font-family: var(--display); font-size: 1.4rem; color: #fff; margin-top: 28px;
+}
+footer { text-align: center; font-size: .85rem; color: #c7a9bd; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<canvas id="hearts" aria-hidden="true"></canvas>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">สำหรับคนพิเศษคนเดียว</p>
+    <h1>ถึงเหมย ที่รักของเค้า</h1>
+    <p>เค้ามีอะไรอยากบอกเหมย แต่พูดต่อหน้าแล้วเขิน เลยเขียนไว้ตรงนี้แทนนะ</p>
+  </section>
+
+  <section class="envelope-wrap" aria-label="จดหมาย">
+    <button class="envelope" id="envelope" aria-label="เปิดจดหมาย">
+      <span class="flap"></span>
+      <span class="seal" aria-hidden="true">
+        <svg width="26" height="24" viewBox="0 0 26 24"><path fill="#fff" d="M13 23s-12-7.3-12-15A6.5 6.5 0 0 1 13 4.6 6.5 6.5 0 0 1 25 8c0 7.7-12 15-12 15z"/></svg>
+      </span>
+    </button>
+    <span class="hint" id="hint">แตะที่ซองเพื่อเปิดจดหมาย</span>
+    <article class="letter" id="letter" hidden>
+      <p>ถึงเหมย คนที่ทำให้ทุกวันของเค้าดีขึ้น</p>
+      <p>ตั้งแต่วันที่ 6 กุมภาพันธ์ 2568 ที่เราเริ่มคบกัน ชีวิตเค้าก็มีเหมยอยู่ในทุกเรื่อง ขอบคุณที่อยู่ข้างกันมาตลอด ทั้งวันที่สดใสและวันที่เหนื่อยจนไม่อยากพูดอะไร</p>
+      <p>เค้าอาจไม่ได้พูดบ่อย แต่อยากให้เหมยรู้ว่า เหมยคือคนที่เค้าอยากรักษาไว้ให้นานที่สุด เค้าจะดูแล จะเข้าใจ และจะไม่ปล่อยมือเหมยง่ายๆ แน่นอน</p>
+      <p>อยู่ด้วยกันไปนานๆ นะ</p>
+      <p class="sign">รักเหมยที่สุด<br>จากเค้า</p>
+    </article>
+  </section>
+
+  <section class="counter" aria-label="เวลาที่เราอยู่ด้วยกัน">
+    <p class="eyebrow">เราคบกันมาแล้ว</p>
+    <div class="big" id="days">0</div>
+    <div>วัน</div>
+    <div class="units" style="margin-top:16px">
+      <div><b id="hrs">0</b><span>ชั่วโมง</span></div>
+      <div><b id="mins">0</b><span>นาที</span></div>
+      <div><b id="secs">0</b><span>วินาที</span></div>
+    </div>
+    <p class="note" id="since"></p>
+  </section>
+
+  <section aria-label="เหตุผลที่รักเธอ">
+    <div class="reasons-head">
+      <div>
+        <p class="eyebrow">เหตุผลที่เค้ารักเหมย</p>
+        <h2>แค่บางข้อ เพราะทั้งหมดเขียนไม่หมด</h2>
+      </div>
+      <div class="nav">
+        <button id="prev" aria-label="ข้อก่อนหน้า">‹</button>
+        <button id="next" aria-label="ข้อถัดไป">›</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0">
+      <div class="reason"><div class="num">ข้อ 1</div><p>รอยยิ้มของเธอทำให้วันที่แย่ที่สุดกลายเป็นวันที่ดีได้</p></div>
+      <div class="reason"><div class="num">ข้อ 2</div><p>เธอจำเรื่องเล็กๆ ที่เค้าชอบได้เสมอ แม้แต่เรื่องที่เค้าลืมไปแล้ว</p></div>
+      <div class="reason"><div class="num">ข้อ 3</div><p>เวลาอยู่กับเธอ เค้าเป็นตัวเองได้เต็มที่ ไม่ต้องแกล้งเป็นใคร</p></div>
+      <div class="reason"><div class="num">ข้อ 4</div><p>เธอเชื่อในตัวเค้า แม้ในวันที่เค้าไม่เชื่อตัวเอง</p></div>
+      <div class="reason"><div class="num">ข้อ 5</div><p>เสียงหัวเราะของเธอ ฟังกี่ครั้งก็ไม่เบื่อ</p></div>
+    </div>
+  </section>
+
+  <section class="question" aria-label="คำถาม">
+    <p class="eyebrow">คำถามสุดท้าย</p>
+    <h2>เหมยจะอยู่กับเค้าแบบนี้ไปนานๆ ได้ไหม</h2>
+    <p>ตอบได้แค่ทางเดียวนะ</p>
+    <div class="answers">
+      <button class="btn yes" id="yes">ได้สิ</button>
+      <button class="btn no" id="no">ไม่ดีกว่า</button>
+    </div>
+    <div class="result" id="result" hidden>เย้! เค้าจะรักษาเหมยไว้ให้ดีที่สุดเลย</div>
+  </section>
+
+  <footer>ทำด้วยหัวใจทั้งดวง เพื่อเหมยคนเดียว</footer>
+</main>
+
+<script>
+// ===== วันที่เริ่มคบกัน: 6 กุมภาพันธ์ 2568 (ค.ศ. 2025) =====
+const START = new Date(2025, 1, 6);
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Counter
+const thMonths = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+document.getElementById('since').textContent =
+  `ตั้งแต่ ${START.getDate()} ${thMonths[START.getMonth()]} ${START.getFullYear() + 543}`;
+function tick() {
+  let s = Math.max(0, Math.floor((Date.now() - START) / 1000));
+  const d = Math.floor(s / 86400); s %= 86400;
+  document.getElementById('days').textContent = d.toLocaleString('th-TH');
+  document.getElementById('hrs').textContent = Math.floor(s / 3600);
+  document.getElementById('mins').textContent = Math.floor(s % 3600 / 60);
+  document.getElementById('secs').textContent = s % 60;
+}
+tick(); setInterval(tick, 1000);
+
+// Envelope
+const env = document.getElementById('envelope');
+env.addEventListener('click', () => {
+  if (env.classList.contains('open')) return;
+  env.classList.add('open');
+  env.setAttribute('aria-label', 'จดหมายเปิดแล้ว');
+  document.getElementById('hint').hidden = true;
+  setTimeout(() => { document.getElementById('letter').hidden = false; burst(60); }, reduce ? 0 : 500);
+});
+
+// Carousel
+const track = document.getElementById('track');
+const step = dir => {
+  const card = track.querySelector('.reason');
+  track.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth' });
+};
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+track.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+});
+
+// Runaway "No" button
+const no = document.getElementById('no');
+const noTexts = ['ไม่ดีกว่า', 'แน่ใจเหรอ', 'คิดใหม่นะ', 'จับไม่ได้หรอก', 'กดปุ่มชมพูสิ'];
+let noCount = 0;
+function flee(e) {
+  if (e) e.preventDefault();
+  const r = no.getBoundingClientRect();
+  no.classList.add('flee');
+  const pad = 20;
+  const x = pad + Math.random() * (window.innerWidth - r.width - pad * 2);
+  const y = pad + Math.random() * (window.innerHeight - r.height - pad * 2);
+  no.style.left = x + 'px'; no.style.top = y + 'px';
+  no.textContent = noTexts[++noCount % noTexts.length];
+}
+no.addEventListener('mouseenter', flee);
+no.addEventListener('touchstart', flee, { passive: false });
+no.addEventListener('click', flee);
+document.getElementById('yes').addEventListener('click', () => {
+  document.getElementById('result').hidden = false;
+  no.hidden = true;
+  burst(160);
+});
+
+// Floating hearts
+const cv = document.getElementById('hearts');
+const ctx = cv.getContext('2d');
+let W, H, hearts = [];
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize(); addEventListener('resize', resize);
+const colors = ['#ff7a9c', '#ffc2a8', '#ffd6e0', '#f4a98e'];
+function make(x, y, burstMode) {
+  return {
+    x: x ?? Math.random() * W, y: y ?? H + 20,
+    s: 6 + Math.random() * 12,
+    vy: burstMode ? -(2 + Math.random() * 5) : -(0.3 + Math.random() * 0.7),
+    vx: burstMode ? (Math.random() - .5) * 6 : (Math.random() - .5) * .3,
+    a: burstMode ? 1 : 0.25 + Math.random() * 0.35,
+    c: colors[Math.floor(Math.random() * colors.length)],
+    burst: burstMode, w: Math.random() * Math.PI * 2
+  };
+}
+function drawHeart(h) {
+  ctx.save(); ctx.translate(h.x, h.y); ctx.scale(h.s / 16, h.s / 16);
+  ctx.globalAlpha = h.a; ctx.fillStyle = h.c;
+  ctx.beginPath();
+  ctx.moveTo(0, 6);
+  ctx.bezierCurveTo(-14, -4, -8, -16, 0, -8);
+  ctx.bezierCurveTo(8, -16, 14, -4, 0, 6);
+  ctx.fill(); ctx.restore();
+}
+function burst(n) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) hearts.push(make(W / 2 + (Math.random() - .5) * 120, H / 2, true));
+}
+for (let i = 0; i < 24; i++) { const h = make(); h.y = Math.random() * H; hearts.push(h); }
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  if (!reduce && hearts.filter(h => !h.burst).length < 24 && Math.random() < .05) hearts.push(make());
+  hearts.forEach(h => {
+    h.w += .02;
+    h.x += h.vx + (h.burst ? 0 : Math.sin(h.w) * .3);
+    h.y += h.vy;
+    if (h.burst) { h.vy += .06; h.a -= .008; }
+    drawHeart(h);
+  });
+  hearts = hearts.filter(h => h.a > 0 && h.y > -40 && h.y < H + 60);
+  if (!reduce) requestAnimationFrame(loop);
+}
+loop();
+</script>
+
+</body></html>
